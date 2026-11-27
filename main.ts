@@ -4,7 +4,7 @@
 // Plain TypeScript, Node 22 type-stripping safe: no enums, namespaces, decorators,
 // parameter properties, no imports beyond node builtins, no network, no file reads.
 
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
@@ -17,9 +17,7 @@ if (entry.length === 0 || entry.length > 140 || entry.trim().length === 0) {
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-chmodSync(outDir, 0o755);
 const outFile = join(outDir, "entry.txt");
 writeFileSync(outFile, entry, "utf8");
-chmodSync(outFile, 0o644);
 console.log(entry);
 process.exit(0);
